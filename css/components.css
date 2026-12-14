@@ -1,0 +1,231 @@
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.btn {
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 12px 20px;
+  font-weight: 700;
+  transition: transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--line);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background: transparent;
+  color: var(--fg);
+}
+
+.chip.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+input[type="number"] {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  width: 84px;
+  color: var(--fg);
+}
+
+.stat b {
+  font-size: 1.6rem;
+  display: block;
+}
+
+.bar {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.bar > i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.15s;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgb(10 12 24 / 0.58);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 400px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.modal-divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+
+.scale-visor {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 190px;
+}
+
+.visor-bar {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.visor-bar > i {
+  display: block;
+  width: 65%;
+  height: 100%;
+  background: var(--accent);
+}
+
+.visor-stage {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 6px;
+}
+
+.visor-grid {
+  width: calc(min(100cqw, 100cqh) * var(--grid-scale, 1));
+  height: calc(min(100cqw, 100cqh) * var(--grid-scale, 1));
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: clamp(2px, calc(5px * var(--grid-scale, 1)), 5px);
+  transition: width 0.08s ease-out, height 0.08s ease-out;
+}
+
+.visor-cell {
+  border-radius: clamp(4px, calc(8px * var(--grid-scale, 1)), 8px);
+  background: var(--cell);
+  border: 1px solid var(--line);
+}
+
+.visor-cell.lit {
+  border-color: transparent;
+}
+
+.visor-cell.lit.random {
+  background: linear-gradient(135deg, hsl(338 90% 58%), hsl(48 92% 56%), hsl(195 90% 54%));
+  box-shadow: 0 0 14px 2px rgb(109 93 252 / 0.45);
+}
+
+.range-input {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.12s;
+}
+
+.swatch:active {
+  transform: scale(0.93);
+}
+
+.swatch.on {
+  border-color: var(--fg);
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--fg);
+}
+
+.hue-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    hsl(0 90% 58%),
+    hsl(60 90% 58%),
+    hsl(120 90% 58%),
+    hsl(180 90% 58%),
+    hsl(240 90% 58%),
+    hsl(300 90% 58%),
+    hsl(360 90% 58%)
+  );
+}
+
+.hue-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 3px solid var(--fg);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+
+.hue-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 3px solid var(--fg);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+
+.hidden {
+  display: none !important;
+}

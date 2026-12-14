@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Captura de color</title>
+  <meta name="description" content="Práctica de reflejos y captura de color en cuadrícula 3×3.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f5fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0f1c" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Captura de color">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/icon.png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/game.css">
+</head>
+<body>
+  <main class="max-w-3xl mx-auto px-4 py-8 grid gap-5">
+    <header class="flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight">Captura de color</h1>
+        <p class="muted text-sm">Toca la casilla en cuanto se ilumine.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="install" class="chip hidden" aria-label="Instalar aplicación" title="Instalar aplicación">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"/>
+            <path d="m7 10 5 5 5-5"/>
+            <path d="M5 20h14"/>
+          </svg>
+        </button>
+        <button id="settingsBtn" class="chip" aria-label="Abrir ajustes" title="Ajustes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <path d="M14 17.5h7"/>
+            <path d="M17.5 14v7"/>
+          </svg>
+        </button>
+        <button id="theme" class="chip" aria-label="Cambiar tema" title="Cambiar tema">🌓</button>
+      </div>
+    </header>
+
+    <section id="setup" class="card grid gap-5">
+      <div>
+        <p class="font-bold mb-2">Repeticiones</p>
+        <div class="flex flex-wrap gap-2 items-center" id="repChips"></div>
+      </div>
+      <div>
+        <p class="font-bold mb-1">Pausa antes de la siguiente casilla</p>
+        <p class="muted text-sm mb-2">Tiempo entre un acierto y la siguiente iluminación.</p>
+        <div class="flex flex-wrap gap-2" id="gapChips"></div>
+      </div>
+      <button id="start" class="btn text-lg">Comenzar práctica</button>
+    </section>
+
+    <section id="game" class="gamescreen hidden">
+      <div class="flex items-center justify-between text-sm">
+        <span id="prog" class="font-bold">1 / 10</span>
+        <span id="live" class="muted"></span>
+        <button id="quit" class="chip text-sm" style="padding:6px 12px">Terminar</button>
+      </div>
+      <div class="bar"><i id="barfill" style="width:0"></i></div>
+      <div class="gwrap"><div id="grid"></div></div>
+    </section>
+
+    <section id="result" class="card hidden grid gap-4 text-center">
+      <h2 class="text-2xl font-bold">¡Práctica terminada!</h2>
+      <div id="resStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      <button id="again" class="btn">Jugar de nuevo</button>
+    </section>
+
+    <section class="card grid gap-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-bold text-lg">Rendimiento de la sesión</h2>
+        <button id="clear" class="chip text-sm">Borrar</button>
+      </div>
+      <div id="totals" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      <div>
+        <p class="muted text-sm mb-2">Partidas</p>
+        <div id="history" class="grid gap-2 text-sm"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="card modal-card grid gap-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 id="settingsTitle" class="font-bold text-lg">Ajustes</h2>
+          <p class="muted text-xs">Preferencias guardadas en este dispositivo.</p>
+        </div>
+        <button id="closeSettings" type="button" class="chip text-sm" style="padding:6px 10px" aria-label="Cerrar ajustes">✕</button>
+      </div>
+
+      <div class="scale-visor" aria-hidden="true">
+        <div class="visor-bar"><i></i></div>
+        <div class="visor-stage">
+          <div id="scalePreviewGrid" class="visor-grid"></div>
+        </div>
+      </div>
+
+      <div class="grid gap-2">
+        <div class="flex items-center justify-between text-sm">
+          <label for="scaleRange" class="font-bold">Escala de la rejilla</label>
+          <span id="scaleValue" class="font-bold">100%</span>
+        </div>
+        <input id="scaleRange" type="range" class="range-input" min="40" max="100" step="5" value="100">
+        <div id="scalePresets" class="flex flex-wrap gap-2 pt-1"></div>
+      </div>
+
+      <hr class="modal-divider">
+
+      <div class="grid gap-3">
+        <p class="font-bold text-sm">Color de las casillas</p>
+        <div id="colorModeChips" class="grid grid-cols-2 gap-2">
+          <button type="button" class="chip text-sm" data-color-mode="random">Varios colores</button>
+          <button type="button" class="chip text-sm" data-color-mode="single">Un solo color</button>
+        </div>
+
+        <div id="singleColorControls" class="grid gap-3 hidden">
+          <div id="colorSwatches" class="flex flex-wrap items-center justify-between gap-2"></div>
+          <div class="grid gap-1">
+            <div class="flex items-center justify-between text-xs muted">
+              <label for="hueRange">Tono personalizado</label>
+              <span id="hueValue">247°</span>
+            </div>
+            <input id="hueRange" type="range" class="hue-range" min="0" max="359" step="1" value="247">
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end pt-1">
+        <button id="doneSettings" type="button" class="btn text-sm" style="padding:8px 16px">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
